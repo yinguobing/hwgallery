@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ make pkg-config
+      - name: Test
+        run: cargo test --release
+      - name: Build Debian package
+        run: bash scripts/build-deb.sh
+      - name: Build tarball and checksums
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          cd dist
+          cp ../target/release/hwgallery hwgallery
+          cp ../LICENSE LICENSE
+          cp ../README.md README.md
+          tar -czf "hwgallery_${VERSION}_amd64.tar.gz" hwgallery LICENSE README.md
+          sha256sum ./*.deb ./*.tar.gz > "SHA256SUMS_${VERSION}.txt"
+          cat "SHA256SUMS_${VERSION}.txt"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/*.deb dist/*.tar.gz dist/SHA256SUMS_*.txt \
+            --title "云图库 $GITHUB_REF_NAME" \
+            --generate-notes
