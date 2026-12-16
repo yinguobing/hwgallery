@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root{--bg:#14110f;--panel:#18130f;--panel2:#1e1814;--side:#171310;--line:#2b221d;--line2:#352a24;--text:#efe7db;--sub:#c6bbb0;--mute:#93887e;--dim:#6e645c;--faint:#544b44;--accent:#d2543c;--accent-soft:rgba(210,84,60,.15);--accent-text:#f0c7bb;--ok:#7fbf8a;--tilebg:#221b17;--shadow:0 2px 10px rgba(210,84,60,.25)}
+:root[data-theme="light"]{--bg:#f6f1e8;--panel:#fffdf8;--panel2:#f1ebe0;--side:#efe8dc;--line:#e1d7c7;--line2:#e8dece;--text:#231c16;--sub:#5f5448;--mute:#8f8273;--dim:#b3a796;--faint:#c9bdac;--accent:#b8502f;--accent-soft:rgba(184,80,47,.11);--accent-text:#9a3f25;--ok:#5d8a64;--tilebg:#e7decd;--shadow:0 2px 8px rgba(150,100,60,.16)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"HarmonyOS Sans SC","Noto Sans CJK SC",sans-serif;display:flex;-webkit-font-smoothing:antialiased}
+.sidebar{width:264px;flex:0 0 264px;height:900px;background:linear-gradient(180deg,var(--side) 0%,var(--bg) 100%);border-right:1px solid var(--line);padding:24px 16px 18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px}
+.seal{width:36px;height:36px;border-radius:8px;background:var(--accent);color:#1b110e;font-family:"LXGW WenKai";font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.brand .name{font-family:"LXGW WenKai";font-size:25px;line-height:1;letter-spacing:2px}
+.brand .sub{font-family:"Chivo Mono";font-size:8px;letter-spacing:1.8px;color:var(--dim);margin-top:5px;white-space:nowrap}
+.nav{margin-top:2px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;color:var(--sub);font-size:14px;margin-bottom:2px;position:relative}
+.nav-item .lbl{display:flex;align-items:center;gap:9px}
+.nav-item svg{opacity:.75}
+.nav-item.active{background:var(--accent-soft);color:var(--text)}
+.nav-item.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2.5px;border-radius:2px;background:var(--accent)}
+.nav-count{font-family:"Chivo Mono";font-size:10.5px;color:var(--mute);letter-spacing:.2px}
+.section-title{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:2px;color:var(--dim);margin:20px 11px 8px}
+.section-title .plus{font-size:15px;color:var(--mute);line-height:1}
+.album{display:flex;align-items:center;gap:9px;padding:6px 11px;border-radius:6px;color:var(--sub);font-size:13px}
+.album .athumb{width:24px;height:24px;border-radius:5px;background-size:cover;background-position:center;flex:0 0 24px;filter:saturate(.92)}
+.album .aname{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.album .acnt{font-family:"Chivo Mono";font-size:10px;color:var(--dim)}
+.side-footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 2px;font-size:11px;color:var(--dim);line-height:1.9}
+.side-footer .row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.side-footer .status{display:flex;align-items:center;gap:7px}
+.theme-btn{width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:var(--dim);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.theme-btn:hover{background:var(--panel2);color:var(--sub)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(127,191,138,.12);display:inline-block}
+.main{flex:1;min-width:0;height:900px;display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 30px 12px}
+.top h1{font-family:"LXGW WenKai";font-weight:500;font-size:29px;margin:0 0 5px;letter-spacing:1.5px}
+.top .meta{color:var(--mute);font-size:12px;font-family:"Chivo Mono";letter-spacing:.2px}
+.top .meta b{color:var(--sub);font-weight:500}
+.controls{display:flex;align-items:center;gap:8px;padding-bottom:2px}
+.search{width:218px;height:34px;border:1px solid var(--line);background:var(--panel);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 11px;color:var(--dim);font-size:12px}
+.chip-btn{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--sub);font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip-btn.dl{border-color:rgba(210,84,60,.45);color:var(--accent-text);background:var(--accent-soft)}
+.chip-btn .k{font-family:"Chivo Mono";font-size:10px;color:var(--mute)}
+.theme-btn{cursor:pointer}
+.content{flex:1;min-height:0;padding:0 30px 16px;display:flex;flex-direction:column}
+.date-head{display:flex;align-items:center;gap:12px;margin:6px 0 11px}
+.date-head h2{font-family:"LXGW WenKai";font-weight:500;font-size:18px;margin:0;letter-spacing:.6px;color:var(--text)}
+.date-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.date-head .cnt{font-family:"Chivo Mono";font-size:10px;color:var(--dim);letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--tilebg);box-shadow:0 1px 0 rgba(255,255,255,.025) inset}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;font-family:"Chivo Mono";font-size:9px;line-height:1;letter-spacing:.4px;color:#f2e9dd;background:rgba(16,12,10,.62);border-radius:4px;padding:4px 5px}
+.badge.video{right:7px;bottom:7px}
+.badge.live{left:7px;bottom:7px;font-size:8px;padding:3px 5px;color:#f1c9b1}
+.badge.fav{left:7px;top:7px;color:#f0a48f;background:rgba(16,12,10,.45);font-size:11px;padding:3px 5px}
+.tile-hover{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(12,9,8,.08) 0%,rgba(12,9,8,0) 45%,rgba(12,9,8,.82) 100%);display:flex;align-items:flex-end;padding:9px 9px 8px;gap:7px}
+.tile.hover .tile-hover{opacity:1}
+.tile.hover{outline:1.5px solid rgba(239,231,219,.7);outline-offset:-1.5px}
+.tile.hover .badge{opacity:0}
+.pick{width:15px;height:15px;border-radius:4px;border:1.5px solid rgba(255,255,255,.85);background:var(--accent);position:relative;flex:0 0 15px}
+.pick::after{content:"";position:absolute;left:4px;top:1.2px;width:4px;height:8px;border:solid #1b110e;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.fname{font-family:"Chivo Mono";font-size:9.5px;color:#f2e9dd;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftime{font-family:"Chivo Mono";font-size:8.5px;color:#c6bbb0;white-space:nowrap}
+
+/* ---------- shared bits for extra screens ---------- */
+button{font-family:inherit}
+.icon{display:inline-flex;align-items:center;justify-content:center}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--sub);font-size:12px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fdf3e9;font-weight:500;box-shadow:var(--shadow)}
+.btn.ghost{border-color:var(--line);color:var(--sub)}
+.btn.danger{color:var(--accent);border-color:rgba(210,84,60,.35)}
+.small{font-size:11px;color:var(--mute)}
+.mono{font-family:"Chivo Mono";letter-spacing:.2px}
+.dim{color:var(--dim)}
+
+.overlay{position:fixed;inset:0;background:rgba(8,6,5,.48);z-index:5}
+.drawer{position:fixed;top:0;right:0;width:424px;height:900px;background:var(--panel);border-left:1px solid var(--line);z-index:6;display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.28)}
+.dhead{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line)}
+.dhead h2{font-family:"LXGW WenKai";font-size:22px;font-weight:500;margin:0;letter-spacing:1px}
+.dhead .sub{font-family:"Chivo Mono";font-size:10px;color:var(--mute);margin-top:4px}
+.dclose{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dsummary{padding:12px 22px;border-bottom:1px solid var(--line);font-family:"Chivo Mono";font-size:10px;color:var(--mute);display:flex;gap:14px}
+.dsummary b{color:var(--sub);font-weight:500}
+.dlist{flex:1;overflow:hidden;padding:10px 14px}
+.ditem{display:flex;gap:12px;padding:11px 8px;border-radius:9px}
+.ditem.cur{background:var(--accent-soft)}
+.dthumb{width:46px;height:46px;border-radius:7px;overflow:hidden;flex:0 0 46px;background:var(--tilebg);position:relative}
+.dthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dbody{flex:1;min-width:0}
+.dline{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dname{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dstatus{font-family:"Chivo Mono";font-size:9.5px;color:var(--mute);white-space:nowrap}
+.dstatus.ok{color:var(--ok)}
+.dstatus.err{color:var(--accent)}
+.dmeta{font-family:"Chivo Mono";font-size:9.5px;color:var(--mute);margin-top:4px}
+.dbar{height:4px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.dbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.dfoot{padding:14px 22px 18px;border-top:1px solid var(--line)}
+.dfoot .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dfoot .path{font-family:"Chivo Mono";font-size:9.5px;color:var(--dim);margin-top:8px}
+</style></head><body><aside class="sidebar">
+      <div class="brand"><div class="seal">云</div><div><div class="name">云图库</div><div class="sub">HUAWEI CLOUD GALLERY</div></div></div>
+      <div class="nav"><div class="nav-item active"><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="8" rx="1.5"/><rect x="13" y="4" width="8" height="8" rx="1.5"/><rect x="3" y="14" width="8" height="8" rx="1.5"/><rect x="13" y="14" width="8" height="8" rx="1.5"/></svg>所有照片</span><span class="nav-count">1,284</span></div><div class="nav-item "><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>所有视频</span><span class="nav-count">56</span></div><div class="nav-item "><span class="lbl"><span style="display:inline-flex;transform:translateY(1px)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.3-8.5C.9 8.1 2.7 4.5 6.5 4.5c2 0 3.5 1.1 4.3 2.4.8-1.3 2.3-2.4 4.3-2.4 3.8 0 5.6 3.6 3.8 7C19.6 15.6 12 20 12 20z"/></svg></span>我的收藏</span><span class="nav-count">12</span></div><div class="nav-item "><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>回收站</span><span class="nav-count"></span></div></div>
+      <div class="section-title"><span>相册</span><span class="plus">＋</span></div>
+      <div class="album-list"><div class="album"><div class="athumb" style="background-image:url(../assets/photo_08.svg)"></div><span class="aname">相机</span><span class="acnt">1,060</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_02.svg)"></div><span class="aname">示例相册</span><span class="acnt">48</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_13.svg)"></div><span class="aname">旅行</span><span class="acnt">32</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_06.svg)"></div><span class="aname">户外</span><span class="acnt">24</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_10.svg)"></div><span class="aname">文档</span><span class="acnt">12</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_16.svg)"></div><span class="aname">截屏录屏</span><span class="acnt">96</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_05.svg)"></div><span class="aname">收藏夹</span><span class="acnt">8</span></div><div class="album"><div class="athumb" style="background-image:url(../assets/photo_09.svg)"></div><span class="aname">其他</span><span class="acnt">4</span></div></div>
+      <div class="side-footer"><div class="row"><span class="status"><span class="dot"></span><span>只读浏览 · 会话正常</span></span><button class="theme-btn" id="themeBtn" title="切换亮暗模式"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 019.5 4 7 7 0 1020 14.5z"/></svg></button></div></div>
+    </aside>
+    <main class="main">
+      <div class="top">
+        <div><h1>所有照片</h1><div class="meta"><b>1,284</b> 张照片 &nbsp;·&nbsp; <b>56</b> 个视频 &nbsp;·&nbsp; 12 个相册</div></div>
+        <div class="controls">
+          <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>搜索文件名…</span></div>
+          <div class="chip-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>最新优先</span></div>
+          <div class="chip-btn dl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>下载队列</span><span class="k">3</span></div>
+        </div>
+      </div>
+      <div class="content">
+        
+        <div class="date-head"><h2>2025年12月</h2><span class="cnt">28 项</span><span class="line"></span><span class="cnt">按拍摄时间 ↓</span></div>
+        <div class="grid" style=""><div class="tile"><img src="../assets/photo_01.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_201443.heic</span><span class="ftime">12-15 20:14</span></div></div><div class="tile"><img src="../assets/photo_09.svg" alt=""><span class="badge video">▶ 0:42</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251215_181030.mp4</span><span class="ftime">12-15 18:10</span></div></div><div class="tile"><img src="../assets/photo_06.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_180651.heic</span><span class="ftime">12-15 18:06</span></div></div><div class="tile"><img src="../assets/photo_04.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_180640.heic</span><span class="ftime">12-15 18:06</span></div></div><div class="tile"><img src="../assets/photo_07.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251214_201233.heic</span><span class="ftime">12-14 20:12</span></div></div><div class="tile"><img src="../assets/photo_13.svg" alt=""><span class="badge video">▶ 1:08</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251214_173201.mp4</span><span class="ftime">12-14 17:32</span></div></div><div class="tile"><img src="../assets/photo_02.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251213_094442.heic</span><span class="ftime">12-13 09:44</span></div></div><div class="tile"><img src="../assets/photo_16.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251212_112308.heic</span><span class="ftime">12-12 11:23</span></div></div><div class="tile"><img src="../assets/photo_10.svg" alt=""><span class="badge live">LIVE</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251211_175520.jpg</span><span class="ftime">12-11 17:55</span></div></div><div class="tile"><img src="../assets/photo_05.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251210_210018.heic</span><span class="ftime">12-10 21:00</span></div></div><div class="tile"><img src="../assets/photo_15.svg" alt=""><span class="badge video">▶ 0:15</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251209_083015.mp4</span><span class="ftime">12-09 08:30</span></div></div><div class="tile"><img src="../assets/photo_11.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251208_162737.heic</span><span class="ftime">12-08 16:27</span></div></div><div class="tile"><img src="../assets/photo_03.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251207_221015.heic</span><span class="ftime">12-07 22:10</span></div></div><div class="tile"><img src="../assets/photo_17.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251206_143602.heic</span><span class="ftime">12-06 14:36</span></div></div><div class="tile"><img src="../assets/photo_08.svg" alt=""><span class="badge video">▶ 2:31</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251205_154602.mp4</span><span class="ftime">12-05 15:46</span></div></div><div class="tile"><img src="../assets/photo_12.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251204_110310.heic</span><span class="ftime">12-04 11:03</span></div></div><div class="tile"><img src="../assets/photo_01.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251203_203355.heic</span><span class="ftime">12-03 20:33</span></div></div><div class="tile"><img src="../assets/photo_06.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251202_120001.heic</span><span class="ftime">12-02 12:00</span></div></div></div>
+      </div>
+    </main>
+<div class="overlay"></div>
+<aside class="drawer">
+  <div class="dhead"><div><h2>下载队列</h2><div class="sub">1 ACTIVE · 5 ITEMS</div></div><button class="dclose">✕</button></div>
+  <div class="dsummary"><span><b>1</b> 个下载中</span><span><b>2</b> 个等待</span><span><b>1</b> 个已完成</span><span class="err" style="color:var(--accent)"><b>1</b> 个失败</span></div>
+  <div class="dlist"><div class="ditem cur"><div class="dthumb"><img src="../assets/photo_01.svg" alt=""></div>
+          <div class="dbody"><div class="dline"><span class="dname">IMG_20251215_180651.heic</span><span class="dstatus ">下载中 · 1.6 MiB/s</span></div>
+          <div class="dmeta">2.00 MiB · 已下载 1.0 MiB</div>
+          <div class="dbar"><i style="width:68%;"></i></div></div></div><div class="ditem"><div class="dthumb"><img src="../assets/photo_13.svg" alt=""></div>
+          <div class="dbody"><div class="dline"><span class="dname">VID_20251214_173201.mp4</span><span class="dstatus ">等待中</span></div>
+          <div class="dmeta">42.3 MiB · 等待并发槽位</div>
+          <div class="dbar"><i style="width:0%;"></i></div></div></div><div class="ditem"><div class="dthumb"><img src="../assets/photo_02.svg" alt=""></div>
+          <div class="dbody"><div class="dline"><span class="dname">IMG_20251214_201233.heic</span><span class="dstatus ">等待中</span></div>
+          <div class="dmeta">2.1 MiB · 等待并发槽位</div>
+          <div class="dbar"><i style="width:0%;"></i></div></div></div><div class="ditem"><div class="dthumb"><img src="../assets/photo_05.svg" alt=""></div>
+          <div class="dbody"><div class="dline"><span class="dname">IMG_20251213_094442.heic</span><span class="dstatus ok">已完成 · 校验通过</span></div>
+          <div class="dmeta">3.0 MiB · sha256 一致</div>
+          <div class="dbar"><i style="width:100%;background:var(--ok)"></i></div></div></div><div class="ditem"><div class="dthumb"><img src="../assets/photo_10.svg" alt=""></div>
+          <div class="dbody"><div class="dline"><span class="dname">IMG_20251210_210018.heic</span><span class="dstatus err">校验失败</span></div>
+          <div class="dmeta">大小一致，sha256 不一致，已删除 .part</div>
+          <div class="dbar"><i style="width:100%;"></i></div></div></div></div>
+  <div class="dfoot">
+    <div class="row"><span class="small">下载到本地图库后校验 size + sha256</span><button class="btn">打开文件夹</button></div>
+    <div class="path">~/Pictures/华为云图库 · 同时下载 2 个（可在设置里调整）</div>
+  </div>
+</aside><script>
+const __q=new URLSearchParams(location.search);
+document.documentElement.dataset.theme=__q.get('theme')||'dark';
+</script></body></html>

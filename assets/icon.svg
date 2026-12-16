@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>hwgallery</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221915"/>
+      <stop offset="1" stop-color="#100c0a"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ee"/>
+      <stop offset="1" stop-color="#ece2d2"/>
+    </linearGradient>
+    <linearGradient id="seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#de644b"/>
+      <stop offset="1" stop-color="#c44630"/>
+    </linearGradient>
+    <clipPath id="picture">
+      <rect x="246" y="286" width="532" height="412" rx="52.8"/>
+    </clipPath>
+  </defs>
+  <!-- 墨色圆角方底 -->
+  <rect x="0" y="0" width="1024" height="1024" rx="230.4" fill="url(#bg)"/>
+  <!-- 后面斜叠的一张相片框（暗示图库/多张） -->
+  <rect x="196" y="206" width="620" height="500" rx="88" fill="none"
+        stroke="#efe7db" stroke-width="12" opacity="0.16" transform="rotate(8 512 512)"/>
+  <!-- 前面相片卡：米白纸面 + 朱砂太阳 + 墨色远山 -->
+  <g transform="rotate(-3 512 492)">
+    <rect x="212" y="252" width="600" height="480" rx="81.6" fill="url(#paper)"/>
+    <g clip-path="url(#picture)">
+      <circle cx="668" cy="396" r="55.2" fill="#d2543c"/>
+      <path d="M212 664.8 L344 530.4 L440 607.2 L548 463.2 L692 626.4 L812 549.6 L812 732 L212 732 Z" fill="#2a211b"/>
+      <path d="M212 693.6 L308 616.8 L416 674.4 L524 597.6 L656 693.6 L812 636 L812 732 L212 732 Z" fill="#1b1512"/>
+    </g>
+  </g>
+  <!-- 右下角朱砂播放徽标：图像 + 视频 -->
+  <circle cx="692" cy="636" r="79.6" fill="url(#bg)" opacity="0.98"/>
+  <circle cx="692" cy="636" r="69.6" fill="url(#seal)"/>
+  <path d="M671.1 606.8 L723.3 636 L671.1 665.2 Z" fill="#fff4e8"/>
+</svg>

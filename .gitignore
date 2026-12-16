@@ -1,0 +1,10 @@
+/target
+*.part
+*.tmp
+# 绝不提交任何会话/凭据文件
+session.json
+cookies.txt
+curl.txt
+*.session
+.env
+/dist

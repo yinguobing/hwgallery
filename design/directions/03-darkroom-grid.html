@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root{--bg:#0b0c0f;--panel:#0f1115;--panel2:#141820;--line:#1d222b;--line2:#27303c;--text:#e7eaf0;--sub:#a5afbc;--mute:#707c8a;--dim:#4e5966;--accent:#6cb6ff;--accent-soft:rgba(108,182,255,.13);--ok:#66c98a}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"HarmonyOS Sans SC","Noto Sans CJK SC",sans-serif;display:flex;-webkit-font-smoothing:antialiased}
+.sidebar{width:216px;flex:0 0 216px;height:900px;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px 14px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;padding:2px 8px 18px}
+.logo{width:26px;height:26px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:5px}
+.logo i{display:block;border-radius:1.5px;background:var(--accent)}
+.logo i:nth-child(2){opacity:.55}.logo i:nth-child(3){opacity:.55}
+.brand .name{font-family:"Chivo Mono";font-size:17px;font-weight:700;letter-spacing:.3px}
+.brand .sub{font-size:9px;color:var(--mute);margin-top:3px;letter-spacing:.6px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:5px;color:var(--sub);font-size:12.5px;margin-bottom:1px;position:relative}
+.nav-item .lbl{display:flex;align-items:center;gap:8px}
+.nav-item svg{opacity:.65}
+.nav-item.active{background:var(--accent-soft);color:#d6ebff}
+.nav-item.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:1px;background:var(--accent)}
+.nav-item.active svg{opacity:1;color:var(--accent)}
+.nav-count{font-family:"Chivo Mono";font-size:9.5px;color:var(--mute)}
+.section-title{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:1.8px;color:var(--dim);margin:16px 10px 6px;padding-top:12px;border-top:1px solid var(--line)}
+.album{display:flex;align-items:center;justify-content:space-between;padding:5.5px 10px;color:var(--sub);font-size:12px;border-radius:4px}
+.album .aname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px}
+.album .acnt{font-family:"Chivo Mono";font-size:9px;color:var(--dim)}
+.side-footer{margin-top:auto;border-top:1px solid var(--line);padding:11px 8px 0;font-size:10px;color:var(--mute);line-height:1.8}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-right:6px}
+.side-footer .path{font-family:"Chivo Mono";font-size:8.5px;color:var(--dim)}
+.main{flex:1;min-width:0;height:900px;display:flex;flex-direction:column}
+.topbar{height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line)}
+.title-wrap{display:flex;align-items:baseline;gap:12px}
+.title-wrap h1{font-size:18px;font-weight:600;margin:0;letter-spacing:.3px}
+.title-wrap .meta{font-family:"Chivo Mono";font-size:10px;color:var(--mute)}
+.filters{display:flex;align-items:center;gap:5px}
+.fchip{height:26px;padding:0 10px;border-radius:4px;border:1px solid var(--line);color:var(--sub);font-size:11px;display:flex;align-items:center}
+.fchip.on{background:var(--accent-soft);border-color:rgba(108,182,255,.35);color:#cfe8ff}
+.search{width:180px;height:26px;border:1px solid var(--line);background:var(--panel);border-radius:4px;display:flex;align-items:center;gap:6px;padding:0 8px;color:var(--dim);font-size:11px;margin-left:4px}
+.iconbtn{width:26px;height:26px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--sub);background:var(--panel)}
+.dlbtn{height:26px;padding:0 10px;border-radius:4px;border:1px solid rgba(108,182,255,.35);color:#cfe8ff;background:var(--accent-soft);font-size:11px;display:flex;align-items:center;gap:6px;margin-left:4px}
+.dlbtn .k{font-family:"Chivo Mono";font-size:9px;opacity:.8}
+.subbar{height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:var(--mute);font-family:"Chivo Mono";font-size:9.5px;letter-spacing:.3px}
+.subbar b{color:var(--sub);font-weight:500}
+.content{flex:1;min-height:0;overflow:hidden;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:2px;overflow:hidden;background:var(--panel2)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile:hover img{transform:scale(1.02)}
+.badge{position:absolute;font-family:"Chivo Mono";font-size:8px;line-height:1;letter-spacing:.3px;color:#eef4fb}
+.badge.video{right:5px;bottom:5px;background:rgba(5,8,12,.72);padding:3px 4px;border-radius:2px}
+.badge.heic{right:5px;top:5px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.8);font-size:7px}
+.badge.live{left:5px;bottom:5px;background:rgba(5,8,12,.65);padding:2px 4px;border-radius:2px;font-size:7px;color:#9fd3ff}
+.badge.fav{left:5px;top:5px;color:#8fc6ff;text-shadow:0 1px 3px rgba(0,0,0,.8);font-size:10px}
+.tile-hover{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(5,8,12,.05) 30%,rgba(5,8,12,.82));display:flex;align-items:flex-end;padding:7px;gap:6px;box-shadow:inset 0 0 0 1px var(--accent)}
+.tile.hover .tile-hover{opacity:1}
+.tile.hover .badge{opacity:0}
+.pick{width:13px;height:13px;border-radius:3px;background:var(--accent);position:relative;flex:0 0 13px}
+.pick::after{content:"";position:absolute;left:3.8px;top:1.2px;width:3.4px;height:6.8px;border:solid #08131f;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.fname{font-family:"Chivo Mono";font-size:8px;color:#e7eef6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom{height:24px;flex:0 0 24px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:9px;font-family:"Chivo Mono";border-top:1px solid var(--line);letter-spacing:.2px}
+</style></head><body><aside class="sidebar">
+      <div class="brand"><div class="logo"><i></i><i></i><i></i><i></i></div><div><div class="name">hwgallery</div><div class="sub">华为云图库 · 只读</div></div></div>
+      <div class="nav"><div class="nav-item active"><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="8" height="8" rx="1.5"/><rect x="13" y="4" width="8" height="8" rx="1.5"/><rect x="3" y="14" width="8" height="8" rx="1.5"/><rect x="13" y="14" width="8" height="8" rx="1.5"/></svg>所有照片</span><span class="nav-count">1,284</span></div><div class="nav-item "><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>所有视频</span><span class="nav-count">56</span></div><div class="nav-item "><span class="lbl"><span style="display:inline-flex;transform:translateY(1px)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.3-8.5C.9 8.1 2.7 4.5 6.5 4.5c2 0 3.5 1.1 4.3 2.4.8-1.3 2.3-2.4 4.3-2.4 3.8 0 5.6 3.6 3.8 7C19.6 15.6 12 20 12 20z"/></svg></span>我的收藏</span><span class="nav-count">12</span></div><div class="nav-item "><span class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>回收站</span><span class="nav-count"></span></div></div>
+      <div class="section-title"><span>相册</span><span>12</span></div>
+      <div class="album-list"><div class="album"><span class="aname">相机</span><span class="acnt">1,060</span></div><div class="album"><span class="aname">示例相册</span><span class="acnt">48</span></div><div class="album"><span class="aname">旅行</span><span class="acnt">32</span></div><div class="album"><span class="aname">户外</span><span class="acnt">24</span></div><div class="album"><span class="aname">文档</span><span class="acnt">12</span></div><div class="album"><span class="aname">截屏录屏</span><span class="acnt">96</span></div><div class="album"><span class="aname">收藏夹</span><span class="acnt">8</span></div><div class="album"><span class="aname">其他</span><span class="acnt">4</span></div></div>
+      <div class="side-footer"><div><span class="dot"></span>会话正常 · heartbeat</div><div class="path">~/Pictures/华为云图库</div></div>
+    </aside>
+    <main class="main">
+      <div class="topbar"><div class="title-wrap"><h1>所有照片</h1><span class="meta">1,284 PHOTOS · 56 VIDEOS</span></div>
+        <div class="filters"><div class="fchip on">全部</div><div class="fchip">照片</div><div class="fchip">视频</div><div class="fchip">动态</div><div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>搜索…</span></div><div class="iconbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div class="dlbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>下载</span><span class="k">0</span></div></div></div>
+      <div class="subbar"><span><b>2025.12.15</b> — 48 项 · 按拍摄时间 ↓</span><span>本地图库 ~/Pictures/华为云图库 · 只读</span></div>
+      <div class="content"><div class="grid"><div class="tile"><img src="../assets/photo_01.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_201443.heic</span></div></div><div class="tile"><img src="../assets/photo_09.svg" alt=""><span class="badge video">▶ 0:42</span><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251215_181030.mp4</span></div></div><div class="tile"><img src="../assets/photo_06.svg" alt=""><span class="badge heic">HEIC</span><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_180651.heic</span></div></div><div class="tile"><img src="../assets/photo_04.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251215_180640.heic</span></div></div><div class="tile"><img src="../assets/photo_07.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251214_201233.heic</span></div></div><div class="tile"><img src="../assets/photo_13.svg" alt=""><span class="badge video">▶ 1:08</span><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251214_173201.mp4</span></div></div><div class="tile"><img src="../assets/photo_02.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251213_094442.heic</span></div></div><div class="tile"><img src="../assets/photo_16.svg" alt=""><span class="badge heic">HEIC</span><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251212_112308.heic</span></div></div><div class="tile"><img src="../assets/photo_10.svg" alt=""><span class="badge live">LIVE</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251211_175520.jpg</span></div></div><div class="tile"><img src="../assets/photo_05.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251210_210018.heic</span></div></div><div class="tile"><img src="../assets/photo_15.svg" alt=""><span class="badge video">▶ 0:15</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251209_083015.mp4</span></div></div><div class="tile"><img src="../assets/photo_11.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251208_162737.heic</span></div></div><div class="tile"><img src="../assets/photo_03.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251207_221015.heic</span></div></div><div class="tile"><img src="../assets/photo_17.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251206_143602.heic</span></div></div><div class="tile"><img src="../assets/photo_08.svg" alt=""><span class="badge video">▶ 2:31</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251205_154602.mp4</span></div></div><div class="tile"><img src="../assets/photo_12.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251204_110310.heic</span></div></div><div class="tile"><img src="../assets/photo_01.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251203_203355.heic</span></div></div><div class="tile"><img src="../assets/photo_06.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251202_120001.heic</span></div></div><div class="tile" style="filter:scaleX(-1) hue-rotate(12deg)"><img src="../assets/photo_04.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251201_092045.heic</span></div></div><div class="tile" style="filter:brightness(1.06) contrast(1.05)"><img src="../assets/photo_09.svg" alt=""><span class="badge video">▶ 0:27</span><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251130_172210.mp4</span></div></div><div class="tile hover" style="filter:hue-rotate(28deg) saturate(1.08)"><img src="../assets/photo_02.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251129_210746.heic</span></div></div><div class="tile" style="filter:hue-rotate(-24deg) brightness(.94)"><img src="../assets/photo_13.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251128_154418.heic</span></div></div><div class="tile" style="filter:hue-rotate(55deg) saturate(.9)"><img src="../assets/photo_07.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251127_183352.heic</span></div></div><div class="tile" style="filter:scaleX(-1) hue-rotate(12deg)"><img src="../assets/photo_16.svg" alt=""><span class="badge live">LIVE</span><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251126_121010.jpg</span></div></div><div class="tile" style="filter:brightness(1.06) contrast(1.05)"><img src="../assets/photo_10.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251125_190522.heic</span></div></div><div class="tile" style="filter:hue-rotate(28deg) saturate(1.08)"><img src="../assets/photo_05.svg" alt=""><span class="badge video">▶ 0:58</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251124_164402.mp4</span></div></div><div class="tile" style="filter:hue-rotate(-24deg) brightness(.94)"><img src="../assets/photo_15.svg" alt=""><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251123_105510.heic</span></div></div><div class="tile" style="filter:hue-rotate(55deg) saturate(.9)"><img src="../assets/photo_11.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251122_193301.heic</span></div></div><div class="tile" style="filter:scaleX(-1) hue-rotate(12deg)"><img src="../assets/photo_03.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251121_142029.heic</span></div></div><div class="tile" style="filter:brightness(1.06) contrast(1.05)"><img src="../assets/photo_17.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251120_093312.heic</span></div></div><div class="tile" style="filter:hue-rotate(28deg) saturate(1.08)"><img src="../assets/photo_08.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251119_215544.heic</span></div></div><div class="tile" style="filter:hue-rotate(-24deg) brightness(.94)"><img src="../assets/photo_12.svg" alt=""><span class="badge video">▶ 1:42</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251118_150021.mp4</span></div></div><div class="tile" style="filter:hue-rotate(55deg) saturate(.9)"><img src="../assets/photo_01.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251117_104510.heic</span></div></div><div class="tile" style="filter:scaleX(-1) hue-rotate(12deg)"><img src="../assets/photo_06.svg" alt=""><span class="badge heic">HEIC</span><span class="badge fav">♥</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251116_204437.heic</span></div></div><div class="tile" style="filter:brightness(1.06) contrast(1.05)"><img src="../assets/photo_04.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251115_131118.heic</span></div></div><div class="tile" style="filter:hue-rotate(28deg) saturate(1.08)"><img src="../assets/photo_09.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251114_091207.heic</span></div></div><div class="tile" style="filter:hue-rotate(-24deg) brightness(.94)"><img src="../assets/photo_02.svg" alt=""><span class="badge video">▶ 0:19</span><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">VID_20251113_190047.mp4</span></div></div><div class="tile" style="filter:hue-rotate(55deg) saturate(.9)"><img src="../assets/photo_13.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251112_122239.heic</span></div></div><div class="tile" style="filter:scaleX(-1) hue-rotate(12deg)"><img src="../assets/photo_07.svg" alt="">
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251111_171156.heic</span></div></div><div class="tile" style="filter:brightness(1.06) contrast(1.05)"><img src="../assets/photo_16.svg" alt=""><span class="badge heic">HEIC</span>
+      <div class="tile-hover"><span class="pick"></span><span class="fname">IMG_20251110_084444.heic</span></div></div></div></div>
+      <div class="bottom"><span>cloud.huawei.com · session ok · heartbeat ok</span><span>hwgallery 0.1 · read-only</span></div>
+    </main></body></html>

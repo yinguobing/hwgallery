@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root{--bg:#14110f;--panel:#18130f;--panel2:#1e1814;--side:#171310;--line:#2b221d;--line2:#352a24;--text:#efe7db;--sub:#c6bbb0;--mute:#93887e;--dim:#6e645c;--faint:#544b44;--accent:#d2543c;--accent-soft:rgba(210,84,60,.15);--accent-text:#f0c7bb;--ok:#7fbf8a;--tilebg:#221b17;--shadow:0 2px 10px rgba(210,84,60,.25)}
+:root[data-theme="light"]{--bg:#f6f1e8;--panel:#fffdf8;--panel2:#f1ebe0;--side:#efe8dc;--line:#e1d7c7;--line2:#e8dece;--text:#231c16;--sub:#5f5448;--mute:#8f8273;--dim:#b3a796;--faint:#c9bdac;--accent:#b8502f;--accent-soft:rgba(184,80,47,.11);--accent-text:#9a3f25;--ok:#5d8a64;--tilebg:#e7decd;--shadow:0 2px 8px rgba(150,100,60,.16)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"HarmonyOS Sans SC","Noto Sans CJK SC",sans-serif;display:flex;-webkit-font-smoothing:antialiased}
+.sidebar{width:264px;flex:0 0 264px;height:900px;background:linear-gradient(180deg,var(--side) 0%,var(--bg) 100%);border-right:1px solid var(--line);padding:24px 16px 18px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 22px}
+.seal{width:36px;height:36px;border-radius:8px;background:var(--accent);color:#1b110e;font-family:"LXGW WenKai";font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.brand .name{font-family:"LXGW WenKai";font-size:25px;line-height:1;letter-spacing:2px}
+.brand .sub{font-family:"Chivo Mono";font-size:8px;letter-spacing:1.8px;color:var(--dim);margin-top:5px;white-space:nowrap}
+.nav{margin-top:2px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;color:var(--sub);font-size:14px;margin-bottom:2px;position:relative}
+.nav-item .lbl{display:flex;align-items:center;gap:9px}
+.nav-item svg{opacity:.75}
+.nav-item.active{background:var(--accent-soft);color:var(--text)}
+.nav-item.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2.5px;border-radius:2px;background:var(--accent)}
+.nav-count{font-family:"Chivo Mono";font-size:10.5px;color:var(--mute);letter-spacing:.2px}
+.section-title{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:2px;color:var(--dim);margin:20px 11px 8px}
+.section-title .plus{font-size:15px;color:var(--mute);line-height:1}
+.album{display:flex;align-items:center;gap:9px;padding:6px 11px;border-radius:6px;color:var(--sub);font-size:13px}
+.album .athumb{width:24px;height:24px;border-radius:5px;background-size:cover;background-position:center;flex:0 0 24px;filter:saturate(.92)}
+.album .aname{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.album .acnt{font-family:"Chivo Mono";font-size:10px;color:var(--dim)}
+.side-footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 2px;font-size:11px;color:var(--dim);line-height:1.9}
+.side-footer .row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.side-footer .status{display:flex;align-items:center;gap:7px}
+.theme-btn{width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:var(--dim);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.theme-btn:hover{background:var(--panel2);color:var(--sub)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(127,191,138,.12);display:inline-block}
+.main{flex:1;min-width:0;height:900px;display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 30px 12px}
+.top h1{font-family:"LXGW WenKai";font-weight:500;font-size:29px;margin:0 0 5px;letter-spacing:1.5px}
+.top .meta{color:var(--mute);font-size:12px;font-family:"Chivo Mono";letter-spacing:.2px}
+.top .meta b{color:var(--sub);font-weight:500}
+.controls{display:flex;align-items:center;gap:8px;padding-bottom:2px}
+.search{width:218px;height:34px;border:1px solid var(--line);background:var(--panel);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 11px;color:var(--dim);font-size:12px}
+.chip-btn{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--sub);font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip-btn.dl{border-color:rgba(210,84,60,.45);color:var(--accent-text);background:var(--accent-soft)}
+.chip-btn .k{font-family:"Chivo Mono";font-size:10px;color:var(--mute)}
+.theme-btn{cursor:pointer}
+.content{flex:1;min-height:0;padding:0 30px 16px;display:flex;flex-direction:column}
+.date-head{display:flex;align-items:center;gap:12px;margin:6px 0 11px}
+.date-head h2{font-family:"LXGW WenKai";font-weight:500;font-size:18px;margin:0;letter-spacing:.6px;color:var(--text)}
+.date-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.date-head .cnt{font-family:"Chivo Mono";font-size:10px;color:var(--dim);letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:var(--tilebg);box-shadow:0 1px 0 rgba(255,255,255,.025) inset}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;font-family:"Chivo Mono";font-size:9px;line-height:1;letter-spacing:.4px;color:#f2e9dd;background:rgba(16,12,10,.62);border-radius:4px;padding:4px 5px}
+.badge.video{right:7px;bottom:7px}
+.badge.live{left:7px;bottom:7px;font-size:8px;padding:3px 5px;color:#f1c9b1}
+.badge.fav{left:7px;top:7px;color:#f0a48f;background:rgba(16,12,10,.45);font-size:11px;padding:3px 5px}
+.tile-hover{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(12,9,8,.08) 0%,rgba(12,9,8,0) 45%,rgba(12,9,8,.82) 100%);display:flex;align-items:flex-end;padding:9px 9px 8px;gap:7px}
+.tile.hover .tile-hover{opacity:1}
+.tile.hover{outline:1.5px solid rgba(239,231,219,.7);outline-offset:-1.5px}
+.tile.hover .badge{opacity:0}
+.pick{width:15px;height:15px;border-radius:4px;border:1.5px solid rgba(255,255,255,.85);background:var(--accent);position:relative;flex:0 0 15px}
+.pick::after{content:"";position:absolute;left:4px;top:1.2px;width:4px;height:8px;border:solid #1b110e;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.fname{font-family:"Chivo Mono";font-size:9.5px;color:#f2e9dd;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftime{font-family:"Chivo Mono";font-size:8.5px;color:#c6bbb0;white-space:nowrap}
+
+/* ---------- shared bits for extra screens ---------- */
+button{font-family:inherit}
+.icon{display:inline-flex;align-items:center;justify-content:center}
+.btn{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--sub);font-size:12px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fdf3e9;font-weight:500;box-shadow:var(--shadow)}
+.btn.ghost{border-color:var(--line);color:var(--sub)}
+.btn.danger{color:var(--accent);border-color:rgba(210,84,60,.35)}
+.small{font-size:11px;color:var(--mute)}
+.mono{font-family:"Chivo Mono";letter-spacing:.2px}
+.dim{color:var(--dim)}
+
+html,body{display:block}
+.lbody{width:1440px;height:900px;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 38%,var(--panel2) 0%,var(--bg) 62%);color:var(--text)}
+.ltop{height:64px;flex:0 0 64px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:var(--dim);font-family:"Chivo Mono";font-size:9.5px;letter-spacing:.6px}
+.lcenter{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding-bottom:40px}
+.lbrand{display:flex;align-items:center;gap:13px;margin-bottom:2px}
+.lbrand .seal{width:42px;height:42px;border-radius:10px;font-size:27px}
+.lbrand .name{font-family:"LXGW WenKai";font-size:32px;letter-spacing:3px;line-height:1}
+.lbrand .sub{font-family:"Chivo Mono";font-size:8px;letter-spacing:2px;color:var(--dim);margin-top:6px}
+.lcard{width:520px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px 34px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lcard h1{font-family:"LXGW WenKai";font-weight:500;font-size:25px;margin:0 0 9px;letter-spacing:1px}
+.lcard .lead{font-size:12.5px;line-height:1.85;color:var(--sub);margin:0 0 22px}
+.steps{display:flex;flex-direction:column;gap:13px;margin-bottom:24px}
+.step{display:flex;align-items:flex-start;gap:11px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.step .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--accent);font-family:"Chivo Mono";font-size:9px;display:flex;align-items:center;justify-content:center;flex:0 0 20px;margin-top:1px}
+.step b{color:var(--text);font-weight:500}
+.lbtn{width:100%;height:44px;justify-content:center;font-size:13px;border-radius:10px}
+.ldivider{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--dim);font-family:"Chivo Mono";font-size:8.5px;letter-spacing:1px}
+.ldivider::before,.ldivider::after{content:"";height:1px;background:var(--line);flex:1}
+.lnote{font-size:10.5px;line-height:1.8;color:var(--dim);margin-top:14px}
+.lbottom{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:var(--dim);font-family:"Chivo Mono";font-size:9px;letter-spacing:.4px;border-top:1px solid var(--line)}
+.ldot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px}
+.glow{position:absolute;left:50%;top:44%;width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(210,84,60,.10),transparent 66%);pointer-events:none}
+</style></head><body><div class="lbody">
+  <div class="ltop"><span>· 本地只读客户端</span><span>HUAWEI CLOUD GALLERY · LINUX</span></div>
+  <div class="lcenter">
+    <div class="glow"></div>
+    <div class="lbrand"><div class="seal">云</div><div><div class="name">云图库</div><div class="sub">HUAWEI CLOUD GALLERY</div></div></div>
+    <div class="lcard">
+      <h1>连接你的华为云图库</h1>
+      <p class="lead">点击下面的按钮，会弹出一个临时浏览器窗口并打开华为账号登录页。登录（含新设备验证）完成后，窗口会自动关闭，会话只保存在这台电脑上。</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>弹出浏览器登录</b>　在窗口里完成华为账号登录</div></div>
+        <div class="step"><span class="n">2</span><div><b>完成设备验证</b>　如需短信/邮箱验证，按浏览器提示操作</div></div>
+        <div class="step"><span class="n">3</span><div><b>开始浏览</b>　回到这里只读浏览、查看与下载原图</div></div>
+      </div>
+      <button class="btn primary lbtn">↗ 打开浏览器登录</button>
+      <div class="ldivider">READ ONLY · 0 WRITE OPERATIONS</div>
+      <div class="lnote">不保存账号密码 · 会话文件权限 0600 · 不读取你的主浏览器 profile。只读浏览，不会上传、删除或移动任何照片。</div>
+    </div>
+  </div>
+  <div class="lbottom"><span><span class="ldot"></span>等待登录</span><span>hwgallery 0.1.0 · 个人自用非官方客户端</span></div>
+</div><script>
+const __q=new URLSearchParams(location.search);
+document.documentElement.dataset.theme=__q.get('theme')||'dark';
+</script></body></html>

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=云图库
+Name[en]=Huawei Cloud Gallery
+GenericName=图库
+GenericName[en]=Gallery
+Comment=华为云图库只读客户端（个人自用，非官方）
+Comment[en]=Read-only unofficial client for Huawei Cloud Gallery
+Exec=hwgallery
+Icon=hwgallery
+Terminal=false
+Categories=Graphics;Viewer;Photography;
+Keywords=图库;照片;视频;华为;云;gallery;photo;video;hwgallery;
+StartupNotify=true
+StartupWMClass=hwgallery
